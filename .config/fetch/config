@@ -15,7 +15,7 @@ os
 host
 kernel
 uptime
-package
+packages
 shell
 display
 wm
