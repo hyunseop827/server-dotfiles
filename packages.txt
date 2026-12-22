@@ -1,0 +1,10 @@
+btop
+build-essential
+curl
+fastfetch
+git
+golang
+htop
+make
+rsync
+tmux
