@@ -19,7 +19,7 @@
 
 ## 새 서버에 적용
 
-'''sh
+```sh
 sudo apt update
 sudo apt install -y git
 git clone https://github.com/hyunseop827/server-dotfiles.git ~/backups
