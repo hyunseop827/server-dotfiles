@@ -4,29 +4,30 @@
 
 ## 파일 위치
 
-| 파일 | 넣을 곳 | 내용 |
-|---|---|---|
-| `.bashrc` | `~/` | PATH에 `~/.local/bin` 추가 |
-| `.vimrc` | `~/` | vi에서 방향키와 백스페이스가 되게 |
-| `.config/tmux/tmux.conf` | `~/.config/tmux/` | tmux 단축키(Ctrl+a)와 상태줄 |
-| `.config/btop/btop.conf` | `~/.config/btop/` | btop 화면 |
-| `.config/fetch/config` | `~/.config/fetch/` | fetch에 보여 줄 항목 |
-| `01-custom-welcome` | `/etc/update-motd.d/` | 로그인 인사말 (실행 권한 필요) |
-| `console-setup` | `/etc/default/` | 노트북 화면 글꼴 크기 |
-| `lid.conf` | `/etc/systemd/logind.conf.d/` | 덮개를 닫아도 안 꺼지게 |
-| `packages.txt` | 그대로 둠 | 직접 깐 apt 패키지 목록 |
-| `my-packages.sh` | 그대로 둠 | `packages.txt`를 다시 만드는 스크립트 |
+| 파일 | 파일 입력 위치 |
+|---|---|
+| `.bashrc` | `~/` |
+| `.vimrc` | `~/` | 
+| `.config/tmux/tmux.conf` | `~/.config/tmux/` |
+| `.config/btop/btop.conf` | `~/.config/btop/` |
+| `.config/fetch/config` | `~/.config/fetch/` |
+| `01-custom-welcome` | `/etc/update-motd.d/` |
+| `console-setup` | `/etc/default/` |
+| `lid.conf` | `/etc/systemd/logind.conf.d/` |
+| `packages.txt` | -  |
+| `my-packages.sh` | - |
 
 ## 새 서버에 적용
 
 ```sh
+# git 설치 및 apt 저장소 접근
 sudo apt update
 sudo apt install -y git
 git clone https://github.com/hyunseop827/server-dotfiles.git ~/backups
 cd ~/backups
 sudo apt install -y $(cat packages.txt)
 
-# 홈 폴더
+# ~에 위치할 파일 복사
 cp -r .bashrc .vimrc .config ~/
 
 # /etc
@@ -35,8 +36,9 @@ sudo cp 01-custom-welcome /etc/update-motd.d/
 sudo cp console-setup /etc/default/
 sudo cp lid.conf /etc/systemd/logind.conf.d/
 
-# 로그인할 때 나오는 커널 정보 끄기
+# 로그인할 때 나오는 커널 정보 끄기 (데비안 기본 위치)
 sudo chmod -x /etc/update-motd.d/10-uname
+
 # apt 기록을 12개월에서 120개월로
 sudo sed -i 's/rotate 12$/rotate 120/' /etc/logrotate.d/apt
 ```
@@ -49,3 +51,4 @@ sudo sed -i 's/rotate 12$/rotate 120/' /etc/logrotate.d/apt
 - [fetch](https://github.com/areofyl/fetch): 받아서 `make`, `sudo make install`
 - Ghostty로 접속할 때는 맥에서 `infocmp -x xterm-ghostty | ssh 사용자@서버주소 -- tic -x -`
 - 새 서버에서도 푸시하려면 SSH 키를 깃허브에 등록하고 `git remote set-url origin git@github.com:hyunseop827/server-dotfiles.git`
+- 대시보드: [server-dashboard](https://github.com/hyunseop827/server-dashboard)의 README대로 빌드하고 systemd에 등록
