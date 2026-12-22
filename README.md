@@ -19,7 +19,7 @@
 
 ## 새 서버에 적용
 
-~~sh
+'''sh
 sudo apt update
 sudo apt install -y git
 git clone https://github.com/hyunseop827/server-dotfiles.git ~/backups
@@ -39,7 +39,7 @@ sudo cp lid.conf /etc/systemd/logind.conf.d/
 sudo chmod -x /etc/update-motd.d/10-uname
 # apt 기록을 12개월에서 120개월로
 sudo sed -i 's/rotate 12$/rotate 120/' /etc/logrotate.d/apt
-~~
+```
 
 재부팅하면 모두 적용됩니다.
 
