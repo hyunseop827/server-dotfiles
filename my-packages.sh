@@ -1,5 +1,5 @@
 #!/bin/sh
-# 내가 apt install로 깐 패키지 이름을 ~/packages.txt에 모아 둔다.
+# Updates packages.txt with the packages I installed with apt.
 list=~/backups/packages.txt
 touch "$list"
 {
