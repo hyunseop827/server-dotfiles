@@ -6,6 +6,7 @@ echo "== Different on the server (nothing listed: all the same)"
 same() { cmp -s "$1" "$2" || echo "$2"; }
 same .bashrc ~/.bashrc
 same .vimrc ~/.vimrc
+same .gitconfig ~/.gitconfig
 same .config/tmux/tmux.conf ~/.config/tmux/tmux.conf
 same .config/btop/btop.conf ~/.config/btop/btop.conf
 same .config/fetch/config ~/.config/fetch/config
